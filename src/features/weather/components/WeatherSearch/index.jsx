@@ -19,6 +19,9 @@ export const WeatherSearch = ({ measurement, dispatch, setWeatherData }) => {
       return;
     }
 
+    // Dismiss the search keyboard before starting the request.
+    event.currentTarget.querySelector('input')?.blur();
+
     // Reset state
     dispatch({
       type: ACTIONS.SET_ERROR,
